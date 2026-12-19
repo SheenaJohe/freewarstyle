@@ -5,7 +5,15 @@
 
    Diese Datei ändert nur Farben, Rahmen und Hintergründe. Größen,
    Abstände und Spielfunktionen bleiben so wie in Cold Sunfire.
-   Einsatz: siehe ANLEITUNG.txt
+
+   Einbinden: in Freewar unter Einstellungen → Style ändern bei
+   »Benutzerdefiniertes CSS« als erste Zeile eintragen:
+     @import url("https://sheenajohe.github.io/freewarstyle/Seehund-Style.css");
+   Cold Sunfire bleibt als Style ausgewählt.
+
+   Alle Selektoren beginnen mit :root. Das macht jede Regel etwas
+   stärker als die gleichnamige in Cold Sunfire, damit der Seehund
+   gewinnt, egal in welcher Reihenfolge Freewar die Dateien lädt.
    ===================================================================== */
 
 /* ---------- Farben zum schnellen Anpassen ---------------------------
@@ -19,21 +27,28 @@
    ------------------------------------------------------------------- */
 
 /* ---------- Grundschrift ------------------------------------------- */
-p, ul, ol, div, td, span, table, body {
+:root p,
+:root ul,
+:root ol,
+:root div,
+:root td,
+:root span,
+:root table,
+:root body {
 	color: #1d2b36;
 }
 
 /* ---------- Links -------------------------------------------------- */
-a:link    { color: #1f4e79; }
-a:visited { color: #2f5f8a; }
-a:hover   { color: #c0392b; }
-a:active  { color: #a93226; }
-a:focus   { outline-color: #3d7fb0; }
+:root a:link    { color: #1f4e79; }
+:root a:visited { color: #2f5f8a; }
+:root a:hover   { color: #c0392b; }
+:root a:active  { color: #a93226; }
+:root a:focus   { outline-color: #3d7fb0; }
 
-h1 { color: #1f4e79; }
+:root h1 { color: #1f4e79; }
 
 /* ---------- Banner oben (topheader.php) ---------------------------- */
-body.framebannerbg {
+:root body.framebannerbg {
 	background-color: #e6f2fb;
 	background-image:
 		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='22' viewBox='0 0 160 22'%3E %3Cpath d='M0 10 Q20 2 40 10 T80 10 T120 10 T160 10 V22 H0 Z' fill='%239cc6e4' opacity='0.55'/%3E %3Cpath d='M0 15 Q20 8 40 15 T80 15 T120 15 T160 15 V22 H0 Z' fill='%235d9cc9' opacity='0.6'/%3E %3Cpath d='M0 15 Q20 8 40 15 T80 15 T120 15 T160 15' fill='none' stroke='%23ffffff' stroke-width='1.4' opacity='0.9'/%3E %3C/svg%3E"),
@@ -48,7 +63,7 @@ body.framebannerbg {
 
 /* ---------- Hauptfenster: Seehund im Hintergrund ------------------ */
 /* Die weiße Schicht (0.82) macht das Foto blass. Kleinere Zahl = mehr Seehund. */
-body.framemainbg {
+:root body.framemainbg {
 	background-color: #f4f9fd;
 	background-image:
 		linear-gradient(rgba(244, 249, 253, 0.82), rgba(244, 249, 253, 0.82)),
@@ -59,192 +74,192 @@ body.framemainbg {
 	background-attachment: fixed, fixed;
 }
 
-.framemainbg td.mainheader {
+:root .framemainbg td.mainheader {
 	color: #1f4e79;
 	border-bottom: 2px solid #3d7fb0;
 }
 
-.framemainbg table.areadescription,
-.framemainbg td.areadescription {
+:root .framemainbg table.areadescription,
+:root .framemainbg td.areadescription {
 	background-color: rgba(255, 255, 255, 0.78);
 	border-color: #9cc6e4;
 }
 
-.imageborder {
+:root .imageborder {
 	border-color: #3d7fb0;
 }
 
-.framemainbg p.maincaption,
-.framemainbg p.maincaption2 {
+:root .framemainbg p.maincaption,
+:root .framemainbg p.maincaption2 {
 	color: #1f4e79;
 }
 
-.framemainbg p.maindesc1,
-.framemainbg p.maindesc2 {
+:root .framemainbg p.maindesc1,
+:root .framemainbg p.maindesc2 {
 	color: #1d2b36;
 }
 
 /* Kopfzeilen der Listen (Personen, Items am Boden) */
-.framemainbg p.personlistcaption,
-.framemainbg p.itemlistcaption {
+:root .framemainbg p.personlistcaption,
+:root .framemainbg p.itemlistcaption {
 	background-color: #dcecf7;
 	color: #1f4e79;
 	border-left: 3px solid #3d7fb0;
 }
 
-.framemainbg p.listmainrow,
-.framemainbg p.listusersrow,
-.framemainbg p.listplaceitemsrow {
+:root .framemainbg p.listmainrow,
+:root .framemainbg p.listusersrow,
+:root .framemainbg p.listplaceitemsrow {
 	background-color: rgba(255, 255, 255, 0.7);
 }
 
-.framemainbg p.listmainrow:hover,
-.framemainbg p.listusersrow:hover,
-.framemainbg p.listplaceitemsrow:hover {
+:root .framemainbg p.listmainrow:hover,
+:root .framemainbg p.listusersrow:hover,
+:root .framemainbg p.listplaceitemsrow:hover {
 	background-color: #eaf4fb;
 }
 
-.brownbg {
+:root .brownbg {
 	background-color: #efe6d4;
 }
 
 /* ---------- Farben mit Bedeutung: bewusst kräftig gelassen -------- */
-.itemmagic       { color: #1a7f8c; }
-.aggressivenpc   { color: #c0392b; }
-.healthok        { color: #2e8b3d; }
-.healthmed       { color: #d9822b; }
-.healthcritical  { color: #c0392b; }
-.valueincreased  { color: #2e8b3d; }
+:root .itemmagic       { color: #1a7f8c; }
+:root .aggressivenpc   { color: #c0392b; }
+:root .healthok        { color: #2e8b3d; }
+:root .healthmed       { color: #d9822b; }
+:root .healthcritical  { color: #c0392b; }
+:root .valueincreased  { color: #2e8b3d; }
 
 /* ---------- Eingabefelder & Buttons -------------------------------- */
-.input,
-.registerinput,
-textarea,
-select {
+:root .input,
+:root .registerinput,
+:root textarea,
+:root select {
 	background-color: #ffffff;
 	border: 1px solid #9cc6e4;
 	color: #1d2b36;
 }
 
-.input:focus,
-.registerinput:focus,
-textarea:focus,
-select:focus {
+:root .input:focus,
+:root .registerinput:focus,
+:root textarea:focus,
+:root select:focus {
 	border-color: #3d7fb0;
 	outline: 1px solid #3d7fb0;
 }
 
-.registersubmit,
-.invbt {
+:root .registersubmit,
+:root .invbt {
 	background-color: #dcecf7;
 	border: 1px solid #3d7fb0;
 	color: #1f4e79;
 }
 
-.registersubmit:hover,
-.invbt:hover {
+:root .registersubmit:hover,
+:root .invbt:hover {
 	background-color: #c7e1f3;
 }
 
 /* ---------- Inventar rechts (item.php) ---------------------------- */
-body.frameitembg {
+:root body.frameitembg {
 	background-color: #f4f9fd;
 	background-image: linear-gradient(to right, #9cc6e4 0, #9cc6e4 2px, transparent 2px), linear-gradient(to bottom, #eaf4fb 0%, #f8fbfe 220px);
 	background-repeat: no-repeat;
 	background-attachment: fixed, fixed;
 }
 
-.frameitembg p.listcaption {
+:root .frameitembg p.listcaption {
 	background-color: #dcecf7;
 	color: #1f4e79;
 	border-left: 3px solid #3d7fb0;
 }
 
-.frameitembg p.listrow,
-.frameitembg details.listrow,
-.frameitembg p.listitemrow {
+:root .frameitembg p.listrow,
+:root .frameitembg details.listrow,
+:root .frameitembg p.listitemrow {
 	border-bottom-color: #dbe9f3;
 }
 
-.frameitembg p.listitemrow:hover {
+:root .frameitembg p.listitemrow:hover {
 	background-color: #eaf4fb;
 }
 
-.itemequipped { color: #1f4e79; }
-.itemamount   { color: #3d7fb0; }
+:root .itemequipped { color: #1f4e79; }
+:root .itemamount   { color: #3d7fb0; }
 
-.fastspellelement:hover {
+:root .fastspellelement:hover {
 	background-color: #dcecf7;
 }
 
 /* ---------- Karte (map.php) ---------------------------------------- */
-body.framemapbg {
+:root body.framemapbg {
 	background-color: #dcecf7;
 	background-image: linear-gradient(to right, #9cc6e4 0, #9cc6e4 2px, transparent 2px);
 	background-attachment: fixed;
 }
 
-.framemapbg p.positiontext {
+:root .framemapbg p.positiontext {
 	color: #1f4e79;
 }
 
 /* ---------- Menü unten rechts (menu.php) -------------------------- */
-body.framemenubg {
+:root body.framemenubg {
 	background-color: #dcecf7;
 	background-image: linear-gradient(to right, #9cc6e4 0, #9cc6e4 2px, transparent 2px);
 	background-attachment: fixed;
 }
 
 /* ---------- Chat (chattext.php) ----------------------------------- */
-body.framechattextbg {
+:root body.framechattextbg {
 	background-color: #ffffff;
 	background-image: linear-gradient(to bottom, #f4f9fd, #ffffff 40px);
 	background-repeat: no-repeat;
 	border-top: 2px solid #3d7fb0;
 }
 
-.framechattextbg span.chattime { color: #7a8c9a; }
+:root .framechattextbg span.chattime { color: #7a8c9a; }
 
 /* Die Chatarten bleiben gut unterscheidbar */
-.framechattextbg .chattext        { color: #1d2b36; }
-.framechattextbg .chattextscream  { color: #c0392b; }
-.framechattextbg .chattextwhisper { color: #8e44ad; }
-.framechattextbg .chattextclan    { color: #2e7d32; }
-.framechattextbg .chattextgroup   { color: #1a7f8c; }
-.framechattextbg .chattextglobal  { color: #b9770e; }
-.framechattextbg .chattextinfo    { color: #5d6d7e; }
-.framechattextbg .chattextmod     { color: #a93226; }
-.framechattextbg .chattextitemlink { color: #1f4e79; }
+:root .framechattextbg .chattext        { color: #1d2b36; }
+:root .framechattextbg .chattextscream  { color: #c0392b; }
+:root .framechattextbg .chattextwhisper { color: #8e44ad; }
+:root .framechattextbg .chattextclan    { color: #2e7d32; }
+:root .framechattextbg .chattextgroup   { color: #1a7f8c; }
+:root .framechattextbg .chattextglobal  { color: #b9770e; }
+:root .framechattextbg .chattextinfo    { color: #5d6d7e; }
+:root .framechattextbg .chattextmod     { color: #a93226; }
+:root .framechattextbg .chattextitemlink { color: #1f4e79; }
 
-.framechattextbg .worldsay,
-.framechattextbg .worldsay td {
+:root .framechattextbg .worldsay,
+:root .framechattextbg .worldsay td {
 	color: #1f4e79;
 }
 
 /* ---------- Chat-Eingabe (chatform.php) --------------------------- */
-body.framechatformbg {
+:root body.framechatformbg {
 	background-color: #dcecf7;
 	border-top: 1px solid #9cc6e4;
 }
 
-.framechatformbg .submitsagen,
-.framechatformbg .submitschreien,
-.framechatformbg .submitclan,
-.framechatformbg .submitworldsay,
-.framechatformbg .submitgroup,
-.framechatformbg .submitglobalchat,
-.framechatformbg .submitmod,
-.framechatformbg .submitwhisper {
+:root .framechatformbg .submitsagen,
+:root .framechatformbg .submitschreien,
+:root .framechatformbg .submitclan,
+:root .framechatformbg .submitworldsay,
+:root .framechatformbg .submitgroup,
+:root .framechatformbg .submitglobalchat,
+:root .framechatformbg .submitmod,
+:root .framechatformbg .submitwhisper {
 	background-color: #ffffff;
 	border: 1px solid #3d7fb0;
 	color: #1f4e79;
 	cursor: pointer;
 }
 
-.framechatformbg .submitschreien { color: #c0392b; }
-.framechatformbg .submitclan     { color: #2e7d32; }
-.framechatformbg .submitgroup    { color: #1a7f8c; }
+:root .framechatformbg .submitschreien { color: #c0392b; }
+:root .framechatformbg .submitclan     { color: #2e7d32; }
+:root .framechatformbg .submitgroup    { color: #1a7f8c; }
 
-.framechatformbg [class^="submit"]:hover {
+:root .framechatformbg [class^="submit"]:hover {
 	background-color: #c7e1f3;
 }
