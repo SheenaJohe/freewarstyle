@@ -191,8 +191,9 @@
 	background-image:
 		linear-gradient(rgba(244, 249, 253, 0.82), rgba(244, 249, 253, 0.82)),
 		url("https://www.wwf.de/fileadmin/_processed_/6/2/csm_seehund-am-strand-162412360-c-ujord-Getty-Images-iStockphoto-WWF_7ca256938e.jpg");
-	background-size: cover, cover;
-	background-position: center, center;
+	/* contain = das ganze Foto passt ins Fenster, nichts wird abgeschnitten */
+	background-size: cover, contain;
+	background-position: center, center bottom;
 	background-repeat: no-repeat;
 	background-attachment: fixed, fixed;
 }
@@ -346,13 +347,13 @@
 
 :root .framechattextbg span.chattime { color: #7a8c9a; }
 
-/* Die Chatarten bleiben gut unterscheidbar */
+/* Chatfarben wie im klassischen Style: Clan rot, Gruppe orange, Flüstern grün */
 :root .framechattextbg .chattext        { color: #1d2b36; }
-:root .framechattextbg .chattextscream  { color: #c0392b; }
-:root .framechattextbg .chattextwhisper { color: #8e44ad; }
-:root .framechattextbg .chattextclan    { color: #2e7d32; }
-:root .framechattextbg .chattextgroup   { color: #1a7f8c; }
-:root .framechattextbg .chattextglobal  { color: #b9770e; }
+:root .framechattextbg .chattextscream  { color: #1a7f8c; }
+:root .framechattextbg .chattextwhisper { color: #2e8b3d; }
+:root .framechattextbg .chattextclan    { color: #c0392b; }
+:root .framechattextbg .chattextgroup   { color: #d35400; }
+:root .framechattextbg .chattextglobal  { color: #8e44ad; }
 :root .framechattextbg .chattextinfo    { color: #5d6d7e; }
 :root .framechattextbg .chattextmod     { color: #a93226; }
 :root .framechattextbg .chattextitemlink { color: #1f4e79; }
@@ -382,9 +383,10 @@
 	cursor: pointer;
 }
 
-:root .framechatformbg .submitschreien { color: #c0392b; }
-:root .framechatformbg .submitclan     { color: #2e7d32; }
-:root .framechatformbg .submitgroup    { color: #1a7f8c; }
+:root .framechatformbg .submitschreien { color: #1a7f8c; }
+:root .framechatformbg .submitclan     { color: #c0392b; }
+:root .framechatformbg .submitgroup    { color: #d35400; }
+:root .framechatformbg .submitwhisper  { color: #2e8b3d; }
 
 :root .framechatformbg [class^="submit"]:hover {
 	background-color: #c7e1f3;
