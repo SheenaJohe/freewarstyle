@@ -1,5 +1,5 @@
 /* =====================================================================
-SOS Affenalarm zieh die Stäbe raus doch pass fein auf, unter ihnen ist ein Bus?!
+   Freewar-Style  »Affenbande«
    ===================================================================== */
 
 /* ---------- Farben zum schnellen Anpassen ---------------------------
@@ -148,6 +148,16 @@ SOS Affenalarm zieh die Stäbe raus doch pass fein auf, unter ihnen ist ein Bus?
 :root p.listusersrow:hover,
 :root p.listplaceitemsrow:hover { background-color: rgba(255, 255, 255, 0.14); }
 
+/* Spielerzeilen (Name, Clan, XP) dunkler hinterlegen, damit sie hervortreten */
+:root p.listusersrow,
+:root p.playerrow {
+	background-color: rgba(12, 14, 48, 0.82);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	padding: 3px 10px;
+}
+:root p.listusersrow:hover,
+:root p.playerrow:hover { background-color: rgba(12, 14, 48, 0.95); border-color: rgba(240, 138, 36, 0.6); }
+
 :root p.listrow,
 :root details.listrow   { padding: 1px 8px; margin: 0 0 2px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
 :root p.listrow_padding { padding: 3px 8px; }
@@ -270,6 +280,31 @@ SOS Affenalarm zieh die Stäbe raus doch pass fein auf, unter ihnen ist ein Bus?
 	background-attachment: fixed;
 }
 
+/* Kartenausschnitt mit runden Ecken (clip-path schneidet die Ecken sauber ab) */
+:root table.maptable {
+	border-collapse: separate;
+	border-spacing: 0;
+	border-radius: 14px;
+	-webkit-clip-path: inset(0 round 14px);
+	clip-path: inset(0 round 14px);
+	box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+
+/* ---------- Weitere Ecken abrunden ---------------------------------- */
+:root img.npclistimg,
+:root img.iteminventorypicsfast,
+:root .imageborder img      { border-radius: 6px; }
+:root table.areadescription { border-radius: 10px; }
+:root .worldsay table {
+	border-radius: 8px;
+	-webkit-clip-path: inset(0 round 8px);
+	clip-path: inset(0 round 8px);
+}
+:root details.listrow,
+:root p.listrow             { border-radius: 6px; }
+:root table[id^="fastspell"] { border-collapse: separate; border-radius: 8px; }
+:root .bannerad             { border-radius: 8px; }
+
 /* ---------- Chat ---------------------------------------------------- */
 :root body.framechattextbg {
 	background-color: #1f2a78;
@@ -309,12 +344,29 @@ SOS Affenalarm zieh die Stäbe raus doch pass fein auf, unter ihnen ist ein Bus?
 	background-color: rgba(255, 255, 255, 0.12);
 	border: 1px solid rgba(255, 255, 255, 0.35);
 }
-:root .framechatformbg [class^="submit"]:hover { background-color: rgba(255, 255, 255, 0.24); }
+:root .framechatformbg [class^="submit"] {
+	transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
+}
+:root .framechatformbg [class^="submit"]:hover {
+	color: #ffffff;
+	background-color: rgba(255, 255, 255, 0.28);
+	transform: translateY(-1px);
+}
+:root .framechatformbg [class^="submit"]:active { transform: translateY(0); }
 
 :root .framechatformbg .submitsagen    { color: #ffffff; background-color: #2d9cf0; border-color: #2d9cf0; }
-:root .framechatformbg .submitsagen:hover { background-color: #4fb1f7; }
+:root .framechatformbg .submitsagen:hover { color: #ffffff; background-color: #6cc2ff; border-color: #ffffff; }
 :root .framechatformbg .submitclan     { color: #ff7b72; }
 :root .framechatformbg .submitgroup    { color: #ffa94d; }
 :root .framechatformbg .submitwhisper  { color: #6ee07a; }
 :root .framechatformbg .submitschreien { color: #5fd3e0; }
 :root .framechatformbg .submitglobalchat { color: #c39bff; }
+
+/* Beim Drüberfahren füllt sich jeder Button mit seiner Chatfarbe */
+:root .framechatformbg .submitclan:hover       { color: #ffffff; background-color: #e5484d; border-color: #e5484d; }
+:root .framechatformbg .submitgroup:hover      { color: #ffffff; background-color: #f08a24; border-color: #f08a24; }
+:root .framechatformbg .submitwhisper:hover    { color: #ffffff; background-color: #2f9e44; border-color: #2f9e44; }
+:root .framechatformbg .submitschreien:hover   { color: #ffffff; background-color: #1c9aa8; border-color: #1c9aa8; }
+:root .framechatformbg .submitglobalchat:hover { color: #ffffff; background-color: #8b5cf6; border-color: #8b5cf6; }
+:root .framechatformbg .submitworldsay:hover,
+:root .framechatformbg .submitmod:hover        { color: #1c2370; background-color: #ffd59e; border-color: #ffd59e; }
