@@ -191,9 +191,10 @@
 	background-image:
 		linear-gradient(rgba(244, 249, 253, 0.82), rgba(244, 249, 253, 0.82)),
 		url("https://www.wwf.de/fileadmin/_processed_/6/2/csm_seehund-am-strand-162412360-c-ujord-Getty-Images-iStockphoto-WWF_7ca256938e.jpg");
-	/* contain = das ganze Foto passt ins Fenster, nichts wird abgeschnitten */
-	background-size: cover, contain;
-	background-position: center, center bottom;
+	/* cover = Foto füllt die ganze Breite; »top« hält den Kopf oben im Bild.
+	   Kopf weiter nach unten schieben: z. B. »center 20%« statt »center top«. */
+	background-size: cover, cover;
+	background-position: center, center top;
 	background-repeat: no-repeat;
 	background-attachment: fixed, fixed;
 }
