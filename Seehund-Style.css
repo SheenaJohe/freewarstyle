@@ -1,19 +1,14 @@
 /* =====================================================================
    Freewar-Style  »Seehund rund und gesund«
-   Ein heller, norddeutscher Aufsatz auf Cold Sunfire
+   Ein heller, norddeutscher Style im Stil von Cold Sunfire
    (Hellblau, Weiß, Sand, Leuchtturm-Rot)
 
-   Diese Datei ändert nur Farben, Rahmen und Hintergründe. Größen,
-   Abstände und Spielfunktionen bleiben so wie in Cold Sunfire.
-
-   Einbinden: in Freewar unter Einstellungen → Style ändern bei
-   »Benutzerdefiniertes CSS« als erste Zeile eintragen:
-     @import url("https://sheenajohe.github.io/freewarstyle/Seehund-Style.css");
-   Cold Sunfire bleibt als Style ausgewählt.
-
-   Alle Selektoren beginnen mit :root. Das macht jede Regel etwas
-   stärker als die gleichnamige in Cold Sunfire, damit der Seehund
-   gewinnt, egal in welcher Reihenfolge Freewar die Dateien lädt.
+   Das ist ein VOLLSTÄNDIGER Style. Er ersetzt Cold Sunfire und braucht
+   keine andere Datei.
+   Einbinden: Einstellungen → Style ändern → Feld »Lokale CSS Datei«:
+     https://sheenajohe.github.io/freewarstyle/Seehund-Style.css
+   Das Feld »Benutzerdefiniertes CSS« (z. B. für zabuzard-Module)
+   kann zusätzlich weiter genutzt werden.
    ===================================================================== */
 
 /* ---------- Farben zum schnellen Anpassen ---------------------------
@@ -26,7 +21,7 @@
    Text           #1d2b36
    ------------------------------------------------------------------- */
 
-/* ---------- Grundschrift ------------------------------------------- */
+/* ---------- Grundschrift (wie Cold Sunfire: Arial, 12 px) -------- */
 :root p,
 :root ul,
 :root ol,
@@ -35,17 +30,145 @@
 :root span,
 :root table,
 :root body {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
 	color: #1d2b36;
 }
 
+:root body {
+	background-color: #f4f9fd;
+	margin: 5px;
+}
+
+:root p     { margin: 0 0 4px 0; }
+:root table { border-collapse: collapse; }
+
 /* ---------- Links -------------------------------------------------- */
+:root a {
+	font-weight: bold;
+	text-decoration: none;
+}
 :root a:link    { color: #1f4e79; }
 :root a:visited { color: #2f5f8a; }
-:root a:hover   { color: #c0392b; }
+:root a:hover   { color: #c0392b; text-decoration: underline; }
 :root a:active  { color: #a93226; }
-:root a:focus   { outline-color: #3d7fb0; }
+:root a:focus   { outline: 1px dotted #3d7fb0; }
 
-:root h1 { color: #1f4e79; }
+/* ---------- Überschriften und Schriftgrößen ----------------------- */
+:root h1 {
+	font-size: 16px;
+	font-weight: bold;
+	color: #1f4e79;
+	margin: 0 0 6px 0;
+}
+:root .medium { font-size: 11px; }
+:root .small  { font-size: 10px; }
+
+/* ---------- Hilfsklassen, die Freewar an vielen Stellen nutzt ------ */
+:root .fontcolor        { color: #1d2b36; }
+:root .white            { color: #ffffff; }
+:root .body             { background-color: #f4f9fd; }
+:root .divider,
+:root .outline          { background-color: #9cc6e4; }
+:root .menubg           { background-color: #dcecf7; }
+:root .brightbg         { background-color: #e6f1f9; }
+:root .verybrightbg     { background-color: #eef6fb; }
+:root .reallybrightbg   { background-color: #f7fbfe; }
+:root .whitebg          { background-color: #ffffff; }
+:root .blackbg          { background-color: #1f4e79; color: #ffffff; }
+:root .brownbg          { background-color: #efe6d4; }
+:root .borderbg         { background-color: #c7e1f3; }
+
+:root legend   { color: #1f4e79; font-weight: bold; }
+:root fieldset { border: 1px solid #9cc6e4; }
+
+:root .bannerad { border: 1px solid #9cc6e4; }
+
+/* ---------- Aufbau: Abstände und Schriftgrößen der Spielteile ----- */
+:root body.framebannerbg   { margin: 0; overflow: hidden; }
+:root body.framechatformbg { margin: 0; padding: 5px 5px 0 5px; }
+:root body.framechattextbg { margin: 0; padding: 2px 6px; }
+:root body.framemainbg     { margin: 6px 8px; }
+:root body.frameitembg     { margin: 4px 4px 4px 6px; }
+:root body.framemapbg      { margin: 0; padding: 3px 0 0 6px; }
+:root body.framemenubg     { margin: 0; padding: 4px 6px; }
+
+:root td.mainheader {
+	font-size: 16px;
+	font-weight: bold;
+	padding: 2px 4px 4px 4px;
+}
+:root table.areadescription { width: 100%; margin: 4px 0; }
+:root td.areadescription    { padding: 6px; }
+:root .imageborder          { border: 1px solid; margin: 0 8px 4px 0; }
+
+:root p.maincaption  { font-size: 14px; font-weight: bold; padding: 3px 5px; margin: 6px 0 4px 0; }
+:root p.maincaption2 { font-size: 13px; font-weight: bold; padding: 2px 5px; margin: 4px 0; }
+:root p.maindesc1    { padding: 2px 0; }
+:root p.maindesc2    { padding: 6px 4px; }
+
+:root p.personlistcaption,
+:root p.itemlistcaption,
+:root p.listcaption {
+	font-weight: bold;
+	padding: 2px 5px;
+	margin: 8px 0 3px 0;
+}
+:root p.listsubcaption {
+	font-weight: bold;
+	padding: 1px 5px;
+	border-bottom: 1px solid #9cc6e4;
+}
+
+:root p.listmainrow,
+:root p.listusersrow,
+:root p.listplaceitemsrow { padding: 1px 5px; margin: 0 0 1px 0; }
+:root p.listrow,
+:root details.listrow     { padding: 1px 5px; margin: 0 0 2px 0; border-bottom: 1px solid transparent; }
+:root p.listrow_padding   { padding: 3px 5px; }
+:root p.listitemrow       { padding: 2px 5px; margin: 0 0 2px 0; border-bottom: 1px solid transparent; }
+:root details summary     { cursor: pointer; }
+
+:root .itemamount      { font-weight: bold; }
+:root .itemamount_zero { color: #9aa7b2; }
+:root .itemequipped    { font-weight: bold; }
+:root .belowMinRow     { opacity: 0.6; }
+
+:root .fastspellrow     { padding: 1px 0; }
+:root .fastspellelement { padding: 1px 2px; }
+
+:root p.positiontext { font-size: 11px; margin: 4px 0; }
+
+/* Chat */
+:root .framechattextbg p { margin: 0 0 2px 0; }
+:root .chatpics          { vertical-align: middle; }
+:root .chattextinspiration[data-inspiration] { font-style: italic; }
+:root .worldsay table    { border-collapse: collapse; }
+:root .worldsay td       { padding: 2px 4px; background-color: #e6f1f9; }
+
+/* Formulare */
+:root .input,
+:root .registerinput,
+:root .logininput,
+:root textarea,
+:root select {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	padding: 1px 3px;
+}
+:root .registerinput,
+:root .logininput { width: 100%; }
+:root .registersubmit,
+:root .loginsubmit,
+:root .invbt,
+:root [class^="submit"] {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	padding: 1px 6px;
+	margin-right: 2px;
+}
+:root .loginsubmit { width: 100%; }
 
 /* ---------- Banner oben (topheader.php) ---------------------------- */
 :root body.framebannerbg {
@@ -134,6 +257,7 @@
 /* ---------- Eingabefelder & Buttons -------------------------------- */
 :root .input,
 :root .registerinput,
+:root .logininput,
 :root textarea,
 :root select {
 	background-color: #ffffff;
@@ -150,6 +274,7 @@
 }
 
 :root .registersubmit,
+:root .loginsubmit,
 :root .invbt {
 	background-color: #dcecf7;
 	border: 1px solid #3d7fb0;
@@ -157,6 +282,7 @@
 }
 
 :root .registersubmit:hover,
+:root .loginsubmit:hover,
 :root .invbt:hover {
 	background-color: #c7e1f3;
 }
