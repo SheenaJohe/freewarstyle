@@ -1,17 +1,8 @@
 /* =====================================================================
-   Freewar-Style  »Seehund rund und gesund«
-   Ein heller, norddeutscher Style im Stil von Cold Sunfire
-   (Hellblau, Weiß, Sand, Leuchtturm-Rot)
-
-   Das ist ein VOLLSTÄNDIGER Style. Er ersetzt Cold Sunfire und braucht
-   keine andere Datei.
-   Einbinden: Einstellungen → Style ändern → Feld »Lokale CSS Datei«:
-     https://sheenajohe.github.io/freewarstyle/Seehund-Style.css
-   Das Feld »Benutzerdefiniertes CSS« (z. B. für zabuzard-Module)
-   kann zusätzlich weiter genutzt werden.
+Der Seehund ist rund! Und er ist gesund!
    ===================================================================== */
 
-/* ---------- Farben zum schnellen Anpassen ---------------------------
+/* ---------- Farben  ---------------------------
    Nordsee-Blau   #1f4e79   (Überschriften, Links)
    Wattblau       #3d7fb0   (Rahmen, Akzente)
    Himmelblau     #dcecf7   (Kopfzeilen, Flächen)
@@ -84,7 +75,7 @@
 
 :root .bannerad { border: 1px solid #9cc6e4; }
 
-/* ---------- Aufbau: Abstände und Schriftgrößen der Spielteile ----- */
+/* ---------- Abstände und Schriftgrößen der Spielteile ----- */
 :root body.framebannerbg   { margin: 0; overflow: hidden; }
 :root body.framechatformbg { margin: 0; padding: 5px 5px 0 5px; }
 :root body.framechattextbg { margin: 0; padding: 2px 6px; }
@@ -249,7 +240,7 @@
 	background-color: #efe6d4;
 }
 
-/* ---------- Farben mit Bedeutung: bewusst kräftig gelassen -------- */
+/* ---------- verschiedene Farben -------- */
 :root .itemmagic       { color: #1a7f8c; }
 :root .aggressivenpc   { color: #c0392b; }
 :root .healthok        { color: #2e8b3d; }
